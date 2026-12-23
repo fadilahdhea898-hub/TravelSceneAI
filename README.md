@@ -48,28 +48,38 @@ Evaluasi pada 3.000 data uji:
 | MobileNetV2 | 91,80% | 91,96% | 2.265.670 | 14,9 menit |
 | ResNet50 | 92,73% | 92,87% | 23.600.006 | 16,5 menit |
 
+### F1-score per kelas
+
+| Kelas | MobileNetV2 | ResNet50 |
+|---|---|---|
+| buildings | 0,9171 | 0,9269 |
+| forest | 0,9874 | 0,9895 |
+| glacier | 0,8634 | 0,8790 |
+| mountain | 0,8673 | 0,8699 |
+| sea | 0,9515 | 0,9683 |
+| street | 0,9308 | 0,9384 |
+
+### Kesalahan yang paling sering terjadi (dari confusion matrix)
+
+| Tertukar | MobileNetV2 | ResNet50 |
+|---|---|---|
+| gletser diprediksi gunung | 55 | 52 |
+| gunung diprediksi gletser | 60 | 59 |
+| bangunan diprediksi jalan | 36 | 30 |
+| jalan diprediksi bangunan | 29 | 27 |
+
+### Analisis
+
 - ResNet50 unggul sekitar 0,9% (28 gambar), tetapi memiliki parameter sekitar 10 kali lebih banyak.
 - Kesalahan terbanyak terjadi antara **gletser dan gunung**, serta **bangunan dan jalan**, karena visualnya mirip atau sering muncul bersamaan.
-- Belum terlihat *overfitting* yang jelas pada kurva pelatihan.
-
-### Kurva pelatihan
-
-| MobileNetV2 | ResNet50 |
-|---|---|
-| ![Kurva MobileNetV2](hasil/kurva_MobileNetV2.png) | ![Kurva ResNet50](hasil/kurva_ResNet50.png) |
-
-### Confusion matrix
-
-| MobileNetV2 | ResNet50 |
-|---|---|
-| ![Confusion matrix MobileNetV2](hasil/cm_MobileNetV2.png) | ![Confusion matrix ResNet50](hasil/cm_ResNet50.png) |
+- Kelas *forest* paling mudah dikenali (F1 di atas 0,98), sedangkan *glacier* dan *mountain* paling sulit.
+- Kurva pelatihan menurun sesaat saat *fine-tuning* dimulai (epoch ke-6), lalu pulih. Belum terlihat *overfitting* yang jelas karena *validation loss* tetap menurun.
 
 ## Struktur Folder
 
 ```
-app.py              # aplikasi Streamlit
+app.py                # aplikasi Streamlit
 requirements.txt
-models/             # model .keras dan classes.json
+models/               # model .keras dan classes.json
 TravelScene_AI.ipynb  # notebook pelatihan dan evaluasi (Google Colab)
-hasil/              # kurva dan confusion matrix
 ```
