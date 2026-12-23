@@ -1,4 +1,3 @@
-````markdown
 # 🏞️ TravelScene AI
 
 **Klasifikasi Pemandangan Wisata Menggunakan MobileNetV2 dan ResNet50 pada Aplikasi Web**
@@ -53,7 +52,17 @@ Evaluasi pada 3.000 data uji:
 - Kesalahan terbanyak terjadi antara **gletser dan gunung**, serta **bangunan dan jalan**, karena visualnya mirip atau sering muncul bersamaan.
 - Belum terlihat *overfitting* yang jelas pada kurva pelatihan.
 
-_(Tambahkan gambar kurva dan confusion matrix dari folder hasil di sini.)_
+### Kurva pelatihan
+
+| MobileNetV2 | ResNet50 |
+|---|---|
+| ![Kurva MobileNetV2](hasil/kurva_MobileNetV2.png) | ![Kurva ResNet50](hasil/kurva_ResNet50.png) |
+
+### Confusion matrix
+
+| MobileNetV2 | ResNet50 |
+|---|---|
+| ![Confusion matrix MobileNetV2](hasil/cm_MobileNetV2.png) | ![Confusion matrix ResNet50](hasil/cm_ResNet50.png) |
 
 ## Struktur Folder
 
@@ -61,9 +70,6 @@ _(Tambahkan gambar kurva dan confusion matrix dari folder hasil di sini.)_
 app.py              # aplikasi Streamlit
 requirements.txt
 models/             # model .keras dan classes.json
-TravelScene_AI.ipynb
+TravelScene_AI.ipynb  # notebook pelatihan dan evaluasi (Google Colab)
+hasil/              # kurva dan confusion matrix
 ```
-
-````
-
-yang mana yang di ganti tolong ganti
